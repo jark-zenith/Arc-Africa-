@@ -389,6 +389,12 @@ $('#loginForm').onsubmit=async event=>{
   const {error}=await db.auth.signInWithPassword({email:form.get('email'),password:form.get('password')});
   if(error){$('#gateMessage').textContent=error.message;return;} await loadConsole();
 };
+$('#googleAdminSignIn').onclick=async()=>{
+  $('#gateMessage').textContent='';
+  if(!cfg.googleOAuthConfigured){$('#gateMessage').textContent='Google sign-in is prepared but not enabled in the Arc Africa Supabase project yet.';return;}
+  const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href,queryParams:{prompt:'select_account'}}});
+  if(error)$('#gateMessage').textContent=error.message||'Google sign-in failed.';
+};
 $('#signout').onclick=async()=>{await db.auth.signOut();location.href='/';};
 $('#refresh').onclick=loadConsole;
 $('#userSearch').oninput=()=>{userPage=1;renderUsers();};
