@@ -1,6 +1,7 @@
 window.ARC_CONFIG = {
   supabaseUrl: "https://fgtkttnhhhvgonrwhakj.supabase.co",
   supabaseAnonKey: "sb_publishable_0XZbcky5jrbI7mZ-p3Ljsw_-VwrHPct",
+  // Set true only after Google OAuth is enabled in the matching Supabase project and redirect URLs are allowlisted.
   googleOAuthConfigured: false
 };
 document.addEventListener('DOMContentLoaded', () => {
